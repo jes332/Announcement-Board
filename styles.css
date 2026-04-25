@@ -1,0 +1,457 @@
+/* ============================================================
+   ANNOUNCEMENT POSTER — styles.css
+   Aesthetic: Vibrant, lively, high-contrast light theme
+   Fonts: Playfair Display (headings) + DM Sans (body)
+   ============================================================ */
+
+/* ── Design Tokens ── */
+:root {
+  /* Backgrounds */
+  --bg-from: #fef9c3; /* warm sunny yellow */
+  --bg-to: #e0f2fe; /* sky blue */
+  --surface: #ffffff;
+  --surface-alt: #f0fdf4; /* mint tint for output box */
+
+  /* Brand / Accent */
+  --primary: #0ea5e9; /* vivid sky blue */
+  --primary-hover: #0284c7;
+  --primary-glow: rgba(14, 165, 233, 0.22);
+
+  --accent: #f97316; /* energetic orange */
+  --accent-light: rgba(249, 115, 22, 0.12);
+
+  --success: #22c55e;
+  --error: #ef4444;
+
+  /* Borders */
+  --border: rgba(14, 165, 233, 0.18);
+  --border-focus: #0ea5e9;
+
+  /* Text — WCAG AA compliant on white */
+  --text-primary: #0f172a; /* near-black, very readable */
+  --text-secondary: #475569;
+  --text-accent: #0369a1; /* deep sky for headings */
+  --text-on-btn: #ffffff;
+
+  /* Spacing & shape */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card:
+    0 10px 48px rgba(14, 165, 233, 0.13), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 16px 48px rgba(14, 165, 233, 0.22);
+
+  --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding: 2rem 1rem;
+
+  /* Bright, cheerful gradient background */
+  background: linear-gradient(135deg, #fef9c3 0%, #bae6fd 45%, #d1fae5 100%);
+
+  /* Center the card */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Accessibility: screen-reader-only ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Ambient Background Blobs ── */
+.bg-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+  width: 480px;
+  height: 360px;
+  background: radial-gradient(
+    circle,
+    rgba(251, 191, 36, 0.38),
+    transparent 70%
+  );
+  top: -80px;
+  left: -100px;
+  animation-duration: 16s;
+}
+
+.blob-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.32),
+    transparent 70%
+  );
+  bottom: -100px;
+  right: -80px;
+  animation-duration: 20s;
+  animation-direction: alternate-reverse;
+}
+
+.blob-3 {
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(
+    circle,
+    rgba(74, 222, 128, 0.28),
+    transparent 70%
+  );
+  top: 50%;
+  right: 8%;
+  animation-duration: 12s;
+}
+
+@keyframes drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(22px, 16px) scale(1.07);
+  }
+}
+
+/* ── Main Container ── */
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 540px;
+  background: var(--surface);
+  border: 1.5px solid rgba(14, 165, 233, 0.15);
+  border-radius: var(--radius-lg);
+  padding: 2.8rem 2.6rem;
+  box-shadow: var(--shadow-card);
+
+  /* Entry animation */
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Header ── */
+.app-header {
+  margin-bottom: 2.2rem;
+}
+
+/* "LIVE" pill badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-light);
+  border: 1.5px solid rgba(249, 115, 22, 0.35);
+  color: #c2410c; /* deep orange — WCAG AA on white */
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.badge::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* Display heading */
+.app-title {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  line-height: 1.12;
+  color: var(--text-primary);
+  margin-bottom: 0.55rem;
+}
+
+.app-title span {
+  color: var(--primary);
+  font-style: italic;
+}
+
+.app-subtitle {
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
+}
+
+/* ── Input Section ── */
+.input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-bottom: 1.8rem;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+/* Text input */
+#messageInput {
+  width: 100%;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.97rem;
+  padding: 0.9rem 1rem 2.1rem 1rem;
+  outline: none;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background var(--transition);
+  caret-color: var(--primary);
+}
+
+#messageInput::placeholder {
+  color: #94a3b8;
+}
+
+/* Bright, clear focus ring */
+#messageInput:focus {
+  background: #ffffff;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3.5px rgba(14, 165, 233, 0.18);
+}
+
+/* Character counter */
+.char-counter {
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  font-size: 0.7rem;
+  color: #94a3b8;
+  pointer-events: none;
+  transition: color var(--transition);
+}
+
+.char-counter.warn {
+  color: var(--error);
+  font-weight: 600;
+}
+
+/* Post button */
+#postBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0.92rem 1.6rem;
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: var(--text-on-btn);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 0.97rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  cursor: pointer;
+  transition:
+    filter var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+  user-select: none;
+  box-shadow: 0 4px 18px rgba(14, 165, 233, 0.3);
+}
+
+#postBtn:hover {
+  filter: brightness(1.08) saturate(1.1);
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 8px 28px rgba(14, 165, 233, 0.4);
+}
+
+#postBtn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
+/* Arrow icon */
+.btn-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform var(--transition);
+}
+
+#postBtn:hover .btn-icon {
+  transform: translate(2px, -2px);
+}
+
+/* ── Output Section ── */
+.output-section {
+  background: linear-gradient(135deg, #f0fdf4, #e0f7fa);
+  border: 1.5px solid rgba(34, 197, 94, 0.25);
+  border-radius: var(--radius-md);
+  padding: 1.3rem 1.5rem;
+}
+
+/* Label row */
+.output-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #15803d; /* deep green — readable on mint bg */
+  margin-bottom: 0.85rem;
+}
+
+/* Pulse dot */
+.pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
+    opacity: 0.75;
+  }
+}
+
+/* Output message box */
+.output-box {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+}
+
+.placeholder-text {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Revealed message */
+.output-box.has-message {
+  display: block;
+}
+
+.output-message {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.45;
+  color: #0f172a;
+  word-break: break-word;
+  animation: revealMsg 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes revealMsg {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Error state */
+.output-box.error .error-message {
+  color: #b91c1c;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Timestamp */
+.output-timestamp {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  color: #64748b;
+  letter-spacing: 0.03em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 560px) {
+  .container {
+    padding: 2rem 1.4rem;
+    border-radius: var(--radius-md);
+  }
+
+  .app-title {
+    font-size: 2rem;
+  }
+}

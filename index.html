@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Announcement Poster</title>
+
+    <!-- Google Fonts: Playfair Display (display) + DM Sans (body) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Ambient background orbs (pure CSS, no images) -->
+    <div class="bg-blob blob-1" aria-hidden="true"></div>
+    <div class="bg-blob blob-2" aria-hidden="true"></div>
+    <div class="bg-blob blob-3" aria-hidden="true"></div>
+
+    <!-- Main app wrapper -->
+    <main class="container" role="main">
+      <!-- ── Header ── -->
+      <header class="app-header">
+        <div class="badge" aria-label="Live">LIVE</div>
+        <h1 class="app-title">
+          Announcement<br />
+          <span>Poster</span>
+        </h1>
+        <p class="app-subtitle">Broadcast your message to the world.</p>
+      </header>
+
+      <!-- ── Input Section ── -->
+      <section class="input-section" aria-label="Post an announcement">
+        <div class="input-wrapper">
+          <!-- Visually hidden label for accessibility -->
+          <label for="messageInput" class="sr-only">Your announcement</label>
+          <input
+            type="text"
+            id="messageInput"
+            placeholder="Type your announcement here…"
+            maxlength="200"
+            autocomplete="off"
+            aria-describedby="charCounter"
+          />
+          <!-- Live character counter -->
+          <span class="char-counter" id="charCounter">0 / 200</span>
+        </div>
+
+        <!-- Post button -->
+        <button
+          id="postBtn"
+          onclick="postAnnouncement()"
+          aria-label="Post announcement"
+        >
+          <span class="btn-text">Post Announcement</span>
+          <span class="btn-icon" aria-hidden="true">↗</span>
+        </button>
+      </section>
+
+      <!-- ── Output Section ── -->
+      <section
+        class="output-section"
+        aria-live="polite"
+        aria-label="Posted announcement"
+      >
+        <div class="output-label">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Latest Announcement
+        </div>
+
+        <!-- Message appears here -->
+        <div id="outputBox" class="output-box">
+          <p class="placeholder-text">Your announcement will appear here…</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+  </body>
+</html>
